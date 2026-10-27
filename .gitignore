@@ -1,0 +1,12 @@
+# Unity (caso o projeto inteiro seja versionado aqui)
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+*.csproj
+*.sln
+*.exe
+__pycache__/
