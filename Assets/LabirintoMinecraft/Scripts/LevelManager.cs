@@ -19,9 +19,9 @@ public class LevelManager : MonoBehaviour
     public int bonusPorSegundo = 1;
 
     [Header("Velocidade do player")]
-    public float velocidadeInicial = 5f;
+    public float velocidadeInicial = 6f;
     public float velocidadeMinima = 2f;
-    public float velocidadeMaxima = 12f;
+    public float velocidadeMaxima = 13f;
 
     [Header("Audio")]
     [Tooltip("Audio Source da trilha sonora (musica da fase, em loop).")]

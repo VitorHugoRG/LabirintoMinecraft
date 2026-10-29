@@ -33,7 +33,7 @@ public class PlayerController : MonoBehaviour
     {
         LevelManager lm = LevelManager.Instance;
         bool podeMover = lm == null || lm.JogoAtivo;
-        float velocidade = lm != null ? lm.Velocidade : 5f;
+        float velocidade = lm != null ? lm.Velocidade : 6f;
 
         // Camera fixa olhando para +Z: W anda para "cima" da tela, D para a direita.
         Vector2 entrada = podeMover ? InputHelper.Movimento() : Vector2.zero;

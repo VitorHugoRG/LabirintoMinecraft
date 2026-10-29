@@ -6,24 +6,23 @@ Jogo de **labirinto top-down com câmera fixa**, tema **Minecraft**, 3 fases com
 
 ## Como rodar (passo a passo)
 
-1. Abra o **Unity Hub** → **New project** → escolha o template **3D** (pode ser *3D (Built-In Render Pipeline)* ou *Universal 3D / URP*, os dois funcionam).
-   Versões testadas no código: Unity 2021.3 LTS, 2022.3 LTS e Unity 6.
-2. Baixe este repositório (botão verde **Code → Download ZIP**, ou `git clone`).
-3. Copie a pasta **`Assets/LabirintoMinecraft`** deste repositório para dentro da pasta **`Assets`** do projeto que você criou.
-4. Volte para a Unity e espere ela importar e compilar (barra de progresso no canto inferior direito).
-5. No menu do topo, clique em **Labirinto Minecraft → Gerar Jogo Completo**.
-   Isso cria automaticamente os materiais, os prefabs, as 6 cenas e já configura o *Build Settings*.
-6. A cena **Menu** abre sozinha. Aperte **Play** ▶ e depois **Enter**.
+Esta pasta **já é um projeto Unity** (tem `Assets/` e `ProjectSettings/`).
 
-> Se aparecer erro vermelho no Console, tire um print e me mande.
+1. Instale o **Unity Hub** e uma versão LTS da Unity: **2022.3 LTS** (recomendado) ou **Unity 6**.
+2. No Unity Hub: **Add → Add project from disk** e selecione esta pasta (a que tem `Assets` dentro).
+   Se o Hub disser que a versão do projeto não está instalada, escolha a versão que você tem.
+3. Abra o projeto. Na **primeira abertura** a Unity importa tudo e, sozinha, roda o gerador
+   (`Editor/GeradorAutomatico.cs`), que cria cenas, prefabs e materiais. Aparece uma janela
+   "Jogo gerado com sucesso!".
+4. A cena **Menu** abre sozinha: aperte **Play** ▶ e depois **Enter**.
+
+Se por algum motivo a janela não aparecer, use o menu do topo **Labirinto Minecraft → Gerar Jogo Completo**.
+
+**Plano B** (se o projeto não abrir direto): crie um projeto novo **3D** no Hub e copie a pasta
+`Assets/LabirintoMinecraft` para dentro da pasta `Assets` dele. O gerador roda sozinho do mesmo jeito.
 
 ### Gerar o executável (para levar na apresentação)
-**File → Build Settings** (ou *Build Profiles* na Unity 6) → as cenas já estão na lista (Menu primeiro) → **Build** → escolha uma pasta **fora** do projeto.
-
-### Entrega (o que o professor pede)
-- Compacte a **pasta do projeto Unity** (aquela que você criou no passo 1) em `.zip`. Pode deixar de fora as pastas `Library`, `Temp`, `Logs` e `obj`, porque a Unity recria tudo e o zip fica bem menor.
-- **Não** coloque o executável dentro do zip.
-- Suba no Google Drive/OneDrive, deixe o link público e cole o link num `.txt` com seu nome completo sem acento e sem espaço (ex.: `Vitor_Hugo_Rodrigues_Gomes.txt`).
+**File → Build Settings** (na Unity 6: *Build Profiles*). As 6 cenas já estão na lista, com Menu primeiro. Clique em **Build** e escolha uma pasta **fora** do projeto.
 
 ## Controles
 | Tecla | Ação |
@@ -75,13 +74,14 @@ Assets/LabirintoMinecraft/
 │   ├── CameraTremor.cs     tremida da câmera fixa ao levar dano
 │   ├── Girar.cs            gira os modelos do menu
 │   └── InputHelper.cs      teclado (Input System novo ou antigo)
-├── Editor/GeradorDoJogo.cs ← monta cenas/prefabs/materiais automaticamente
+├── Editor/GeradorDoJogo.cs     ← monta cenas/prefabs/materiais (lê os .obj e os labirintos em texto)
+├── Editor/GeradorAutomatico.cs ← roda o gerador sozinho na 1ª abertura do projeto
 ├── Modelos/            ← 12 modelos 3D (.obj) + textura (atlas UV) de cada um
 ├── Texturas/           ← texturas 16x16 dos blocos (pixel art)
 ├── Audio/Musicas/      ← 6 músicas (menu, 3 fases, game over, vitória)
 ├── Audio/Efeitos/      ← 10 efeitos sonoros
 ├── Cenas/   (criada pelo gerador)
-└── Gerado/  (criada pelo gerador: Materiais, Prefabs)
+└── Gerado/  (criada pelo gerador: Materiais, Prefabs, Malhas)
 tools/
 ├── gerar_modelos_texturas.py  ← como os modelos e texturas foram feitos
 └── gerar_audio.py             ← como as músicas e os efeitos foram sintetizados

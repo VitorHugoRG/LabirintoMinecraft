@@ -70,6 +70,7 @@ Leia isso com o projeto aberto na Unity. Para cada critério da avaliação est�
 - **Modelos de blocos** (Steve, Creeper, árvore, tocha, cacto, TNT): são caixas, como no Minecraft. O Steve, por exemplo, tem 6 caixas (cabeça 8×8×8, tronco 8×12×4, 2 braços e 2 pernas 4×12×4, em "pixels").
 - **Modelos de item** (diamante, maçã, poção, relógio, teia, flor): desenhei o item em pixel art 16×16 e cada pixel virou um cubinho (voxel) extrudado. É assim que o próprio Minecraft faz os itens 3D.
 - Todos são `.obj` normais e abrem no **Blender** (File → Import → Wavefront .obj) se o professor quiser ver a malha e o UV.
+- Dentro da Unity, o gerador lê cada `.obj` (função `LerObj` em `GeradorDoJogo.cs`) e cria a malha (`Mesh`): vértices, UV, normais e triângulos. Como a Unity usa sistema de coordenadas de "mão esquerda", o X é invertido e a ordem dos triângulos também.
 
 ## i) Material e textura (1 ponto)
 - **Mapeamento UV**: cada face de cada caixa recebe uma região própria numa imagem (**atlas de textura**), por exemplo `player_steve_textura.png`. O rosto do Steve está mapeado só na face da frente da cabeça.
@@ -86,4 +87,5 @@ Leia isso com o projeto aberto na Unity. Para cada critério da avaliação est�
 - **Como os pontos passam de uma cena para outra?** Pelo `GameManager` com `DontDestroyOnLoad`: o objeto não é destruído na troca de cena.
 - **Onde muda o pitch?** `LevelManager.ColetarItem`, no `case TipoItem.Velocidade`.
 - **Como a câmera é fixa?** Ela foi posicionada pelo gerador para enquadrar o labirinto inteiro e não segue o player. Só treme rapidinho ao levar dano (`CameraTremor`) e volta para a posição original.
-- **Para que serve o `Editor/GeradorDoJogo.cs`?** É um script de editor: o menu "Gerar Jogo Completo" monta as cenas lendo o labirinto desenhado em texto. Cada letra vira um objeto (`#` parede, `D` diamante etc.).
+- **Para que serve o `Editor/GeradorDoJogo.cs`?** É um script de editor: o menu "Gerar Jogo Completo" monta as cenas lendo o labirinto desenhado em texto. Cada letra vira um objeto (`#` parede, `D` diamante etc.). O `GeradorAutomatico.cs` roda esse gerador sozinho na primeira vez que o projeto é aberto.
+- **Os labirintos são justos?** Todos os diamantes e o portal podem ser alcançados sem passar por TNT. A rota mínima de cada fase leva cerca de 20 a 30 segundos na velocidade inicial (6), então dá tempo de sobra em 60 s.

@@ -35,7 +35,16 @@ public static class GeradorDoJogo
     [MenuItem("Labirinto Minecraft/Gerar Jogo Completo", priority = 1)]
     public static void GerarTudo()
     {
-        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        Gerar(false);
+    }
+
+    /// <summary>Caminho da cena do Menu: se ela existe, o jogo ja foi gerado.</summary>
+    public static string CaminhoCenaMenu => $"{PastaCenas}/{GameManager.CenaMenu}.unity";
+
+    /// <param name="automatico">true quando chamado sozinho ao abrir o projeto pela primeira vez.</param>
+    public static void Gerar(bool automatico)
+    {
+        if (!automatico && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
         try
         {
@@ -79,6 +88,7 @@ public static class GeradorDoJogo
         }
 
         Debug.Log("[Labirinto Minecraft] Jogo gerado com sucesso! Abra a cena Menu e aperte Play.");
+        if (Application.isBatchMode) return;
         EditorUtility.DisplayDialog("Labirinto Minecraft",
             "Jogo gerado com sucesso!\n\nA cena Menu ja esta aberta: aperte Play.\n\n" +
             "Cenas em: " + PastaCenas + "\nPrefabs/materiais em: " + PastaGerado, "OK");
@@ -183,6 +193,7 @@ public static class GeradorDoJogo
     static void CriarMateriais()
     {
         materiais.Clear();
+        malhas.Clear();
         foreach (string bloco in new[] { "folhas", "pedregulho", "arenito", "tijolo_nether", "obsidiana", "pedra_luminosa", "tronco_lado" })
             CriarMaterial("Bloco_" + bloco, Tex("Texturas/" + bloco), Color.white);
 
@@ -207,21 +218,24 @@ public static class GeradorDoJogo
         "item_teia", "item_tnt", "decoracao_arvore", "decoracao_tocha", "decoracao_cacto", "decoracao_flor"
     };
 
-    /// <summary>Pega a malha que a Unity importou do .obj (ou le o .obj na mao, se precisar).</summary>
+    static readonly Dictionary<string, Mesh> malhas = new Dictionary<string, Mesh>();
+
+    /// <summary>
+    /// Le o arquivo .obj do modelo e transforma em uma malha (Mesh) da Unity, salva em Gerado/Malhas.
+    /// Usamos um leitor proprio (em vez do importador de .obj da Unity) para o resultado ser sempre igual,
+    /// em qualquer versao da Unity: mesma escala, mesma orientacao e mesmo mapeamento UV.
+    /// </summary>
     static Mesh CarregarMalha(string nome)
     {
-        string caminhoObj = $"{Raiz}/Modelos/{nome}.obj";
-        foreach (Object a in AssetDatabase.LoadAllAssetsAtPath(caminhoObj))
-            if (a is Mesh m) return m;
-        return LerObj(caminhoObj, nome);
+        if (malhas.TryGetValue(nome, out Mesh pronta) && pronta != null) return pronta;
+        Mesh m = LerObj($"{Raiz}/Modelos/{nome}.obj", nome);
+        malhas[nome] = m;
+        return m;
     }
 
-    /// <summary>Leitor simples de .obj (plano B caso o importador da Unity nao gere a malha).</summary>
     static Mesh LerObj(string caminhoObj, string nome)
     {
         string caminhoMalha = $"{PastaMalhas}/{nome}.asset";
-        var existente = AssetDatabase.LoadAssetAtPath<Mesh>(caminhoMalha);
-        if (existente != null) return existente;
 
         var v = new List<Vector3>();
         var vt = new List<Vector2>();
@@ -262,14 +276,20 @@ public static class GeradorDoJogo
             }
         }
 
-        var mesh = new Mesh { name = nome };
-        if (verts.Count > 65000) mesh.indexFormat = IndexFormat.UInt32;
+        // se a malha ja existe (gerando de novo), atualiza o mesmo asset para nao quebrar referencias
+        var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(caminhoMalha);
+        bool nova = mesh == null;
+        if (nova) mesh = new Mesh();
+        mesh.Clear();
+        mesh.name = nome;
+        mesh.indexFormat = verts.Count > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16;
         mesh.SetVertices(verts);
         mesh.SetUVs(0, uvs);
         mesh.SetNormals(normais);
         mesh.SetTriangles(tris, 0);
         mesh.RecalculateBounds();
-        AssetDatabase.CreateAsset(mesh, caminhoMalha);
+        if (nova) AssetDatabase.CreateAsset(mesh, caminhoMalha);
+        else EditorUtility.SetDirty(mesh);
         return mesh;
     }
 
@@ -474,8 +494,8 @@ public static class GeradorDoJogo
         RenderSettings.fog = cfg.neblina;
         RenderSettings.fogColor = cfg.corFundo;
         RenderSettings.fogMode = FogMode.Linear;
-        RenderSettings.fogStartDistance = 30f;
-        RenderSettings.fogEndDistance = 80f;
+        RenderSettings.fogStartDistance = 45f;
+        RenderSettings.fogEndDistance = 120f;
 
         // ---------- Camera fixa (top-down inclinada) enquadrando o labirinto todo
         Camera cam = Achar<Camera>(cena);
@@ -732,20 +752,20 @@ public static class GeradorDoJogo
         Vector2 topoEsq = new Vector2(0f, 1f), topoCentro = new Vector2(0.5f, 1f), topoDir = new Vector2(1f, 1f);
 
         // Vida: texto + Slider
-        ui.textoVida = CriarTexto("TextoVida", t, "VIDA 100/100", 26, TextAnchor.UpperLeft, topoEsq,
-            new Vector2(230f, -28f), new Vector2(400f, 34f), Color.white);
+        ui.textoVida = CriarTexto("TextoVida", t, "VIDA 100/100", 26, TextAnchor.MiddleLeft, topoEsq,
+            new Vector2(30f, -18f), new Vector2(400f, 34f), Color.white);
         ui.sliderVida = CriarSliderVida(t, out ui.preenchimentoVida);
 
         ui.textoPontos = CriarTexto("TextoPontos", t, "PONTOS: 0", 34, TextAnchor.MiddleCenter, topoCentro,
-            new Vector2(-420f, -55f), new Vector2(400f, 50f), new Color(0.45f, 1f, 0.95f));
+            new Vector2(-420f, -30f), new Vector2(400f, 50f), new Color(0.45f, 1f, 0.95f));
         ui.textoTempo = CriarTexto("TextoTempo", t, "TEMPO: 60s", 46, TextAnchor.MiddleCenter, topoCentro,
-            new Vector2(0f, -55f), new Vector2(400f, 60f), Color.white);
-        ui.textoVelocidade = CriarTexto("TextoVelocidade", t, "VELOCIDADE: 5.0", 34, TextAnchor.MiddleCenter, topoCentro,
-            new Vector2(420f, -55f), new Vector2(420f, 50f), new Color(0.55f, 0.8f, 1f));
+            new Vector2(0f, -25f), new Vector2(400f, 60f), Color.white);
+        ui.textoVelocidade = CriarTexto("TextoVelocidade", t, "VELOCIDADE: 6.0", 34, TextAnchor.MiddleCenter, topoCentro,
+            new Vector2(420f, -30f), new Vector2(420f, 50f), new Color(0.55f, 0.8f, 1f));
         ui.textoDiamantes = CriarTexto("TextoDiamantes", t, "DIAMANTES: 0/0", 30, TextAnchor.MiddleRight, topoDir,
-            new Vector2(-180f, -38f), new Vector2(330f, 40f), new Color(0.45f, 1f, 0.95f));
+            new Vector2(-30f, -18f), new Vector2(330f, 40f), new Color(0.45f, 1f, 0.95f));
         ui.textoFase = CriarTexto("TextoFase", t, "FASE 1", 22, TextAnchor.MiddleRight, topoDir,
-            new Vector2(-180f, -78f), new Vector2(330f, 30f), new Color(1f, 1f, 1f, 0.8f));
+            new Vector2(-30f, -64f), new Vector2(330f, 30f), new Color(1f, 1f, 1f, 0.8f));
 
         ui.textoMensagem = CriarTexto("TextoMensagem", t, "", 52, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f),
             new Vector2(0f, 180f), new Vector2(1600f, 160f), Color.white);
@@ -837,6 +857,7 @@ public static class GeradorDoJogo
                 break;
 
             case TelaSimples.Tipo.GameOver:
+                Esticar(CriarImagem("FundoPreto", t, Color.black).rectTransform);
                 CriarTexto("Titulo", t, "GAME OVER", 140, TextAnchor.MiddleCenter, meio, new Vector2(0f, 150f), new Vector2(1600f, 180f), new Color(0.9f, 0.1f, 0.1f));
                 tela.textoInfo = CriarTexto("Info", t, "", 40, TextAnchor.MiddleCenter, meio, new Vector2(0f, -30f), new Vector2(1400f, 120f), Color.white);
                 tela.textoPiscando = CriarTexto("AperteEnter", t, "Aperte ENTER para continuar", 44, TextAnchor.MiddleCenter, meio, new Vector2(0f, -220f), new Vector2(1200f, 60f), Color.white);
@@ -925,17 +946,17 @@ public static class GeradorDoJogo
             mapa = new[]
             {
                 "#####################",
-                "#P....#...W..D......#",
+                "#P....#..XW..D......#",
                 "#.#b#.T.#...#.###.#V#",
                 "#.....#.#.#...T...#.#",
-                "#.#.#A#W..#V###AA#A.#",
-                "#..D#...#...#D..#..X#",
+                "#.#.#A#WX.#V###AA#A.#",
+                "#.XD#...#...#D..#...#",
                 "#.#.#T###.#####...###",
-                "#D#...S......X.D#...#",
+                "#D#...S........D#...#",
                 "#.###b####b#A#b##.#.#",
-                "#...#..S#W..C..X.D..#",
+                "#...#..S#W..C....D..#",
                 "#A#.#.A.#.######A#b.#",
-                "#D....#...bE...C..X.#",
+                "#D....#.X.bE...C....#",
                 "#####################",
             }
         },
