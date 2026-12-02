@@ -17,6 +17,8 @@ static class GeradorAutomatico
     static GeradorAutomatico()
     {
         if (Application.isBatchMode || SessionState.GetBool(ChaveSessao, false)) return;
+        // Projeto de VR (Avaliacao IV): nao gera as cenas do jogo 2D; la usa-se o menu "VR: Montar Fase 1"
+        if (System.Type.GetType("Unity.XR.CoreUtils.XROrigin, Unity.XR.CoreUtils") != null) return;
         EditorApplication.update += Verificar;
     }
 

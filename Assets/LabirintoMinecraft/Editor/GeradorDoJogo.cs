@@ -15,7 +15,7 @@ using UnityEngine.UI;
 /// Os labirintos ficam desenhados em texto no final deste arquivo (veja LEGENDA). Para mudar uma fase,
 /// edite o desenho e rode o menu de novo.
 /// </summary>
-public static class GeradorDoJogo
+public static partial class GeradorDoJogo
 {
     const string Raiz = "Assets/LabirintoMinecraft";
     const string PastaGerado = Raiz + "/Gerado";
