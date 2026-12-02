@@ -22,7 +22,21 @@ Tem duas saídas:
 
 O labirinto é montado 80 m à frente do cenário de exemplo do template, e o jogador (XR Origin) já começa dentro dele, de frente para o baú.
 
-### Sem óculos de VR (simulador)
+### Sem óculos de VR: modo teste (mais fácil)
+Quando não há óculos conectado, o script **`ModoTesteSemVR`** liga sozinho (não precisa instalar nada):
+| Ação | Tecla |
+|---|---|
+| Começar (prender o mouse) | clique na tela do jogo |
+| Andar | **WASD** |
+| Olhar | mover o mouse |
+| Pegar / soltar o item mirado (mira `+` no centro) | **E** |
+| Arremessar o item na mão | **clique esquerdo** |
+| Soltar o mouse | **Esc** |
+| Ligar / desligar o modo teste | **F2** |
+
+Com o óculos conectado ele fica desligado e valem as mãos do VR.
+
+### Sem óculos de VR (simulador do XR Interaction Toolkit, opcional)
 Dá para testar tudo com mouse e teclado usando o **simulador** do XR Interaction Toolkit.
 
 **Ligar o simulador**

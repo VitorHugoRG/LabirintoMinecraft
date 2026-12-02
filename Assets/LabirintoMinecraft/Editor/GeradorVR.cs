@@ -134,6 +134,8 @@ public static partial class GeradorDoJogo
 
         // ---------- Placar
         var placar = Filho(raiz, "Placar").gameObject.AddComponent<PlacarVR>();
+        // modo de teste com teclado/mouse quando nao ha oculos de VR conectado
+        Filho(raiz, "ModoTesteSemVR").gameObject.AddComponent<ModoTesteSemVR>().xrOrigin = xrOrigin;
         var textos = new List<Text>();
 
         Vector3 inicio = Vector3.zero;
