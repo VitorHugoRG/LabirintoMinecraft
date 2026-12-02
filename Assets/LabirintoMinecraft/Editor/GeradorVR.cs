@@ -23,25 +23,44 @@ using UnityEngine.UI;
 public static partial class GeradorDoJogo
 {
     const string RaizVR = "Labirinto_VR";
+    public const string CaminhoCenaVR = "Assets/LabirintoMinecraft/Cenas/Fase1_VR.unity";
     static readonly Vector3 DeslocamentoVR = new Vector3(0f, 0f, 80f); // longe do cenario de exemplo do template
 
     [MenuItem("Labirinto Minecraft/VR: Montar Fase 1 na cena aberta", priority = 20)]
     public static void MontarFaseVR()
     {
-        Transform xrOrigin = AcharXROrigin();
-        if (xrOrigin == null)
-        {
-            EditorUtility.DisplayDialog("Labirinto Minecraft VR",
-                "Nao encontrei o XR Origin na cena aberta.\n\nAbra a cena de exemplo do template VR da Unity " +
-                "(ela ja vem com o XR Origin) e rode este menu de novo.", "OK");
-            return;
-        }
         Type tipoGrab = AcharTipo("XRGrabInteractable");
         if (tipoGrab == null)
         {
             EditorUtility.DisplayDialog("Labirinto Minecraft VR",
-                "Nao encontrei o XR Interaction Toolkit neste projeto.\nCrie o projeto pelo template VR da Unity.", "OK");
+                "Este projeto NAO tem o kit de VR (XR Interaction Toolkit).\n\n" +
+                "Opcao 1: crie um projeto novo no Unity Hub com o template VR e copie a pasta LabirintoMinecraft para o Assets dele.\n\n" +
+                "Opcao 2: neste projeto, abra Window > Package Manager > Unity Registry, instale 'XR Interaction Toolkit' " +
+                "e, na aba Samples dele, importe 'Starter Assets'. Depois rode este menu de novo.", "OK");
             return;
+        }
+
+        Transform xrOrigin = AcharXROrigin();
+        if (xrOrigin == null)
+        {
+            // nao tem XR Origin na cena aberta: cria uma cena VR nova com o XR Origin do template / Starter Assets
+            GameObject prefabOrigin = AcharPrefabXROrigin();
+            if (prefabOrigin == null)
+            {
+                EditorUtility.DisplayDialog("Labirinto Minecraft VR",
+                    "Nao achei nenhum XR Origin no projeto.\n\nAbra Window > Package Manager > XR Interaction Toolkit > aba Samples " +
+                    "e importe 'Starter Assets'. Depois rode este menu de novo.", "OK");
+                return;
+            }
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            var novaCena = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
+            foreach (GameObject raiz in novaCena.GetRootGameObjects())
+                if (raiz.GetComponent<Camera>() != null) UnityEngine.Object.DestroyImmediate(raiz); // o XR Origin ja tem camera
+            var origin = (GameObject)PrefabUtility.InstantiatePrefab(prefabOrigin);
+            xrOrigin = AcharXROrigin() ?? origin.transform;
+            System.IO.Directory.CreateDirectory("Assets/LabirintoMinecraft/Cenas");
+            EditorSceneManager.SaveScene(novaCena, CaminhoCenaVR);
+            Debug.Log("[Labirinto Minecraft VR] Cena nova criada em " + CaminhoCenaVR + " com o prefab " + AssetDatabase.GetAssetPath(prefabOrigin));
         }
 
         try
@@ -64,6 +83,7 @@ public static partial class GeradorDoJogo
             MontarLabirintoVR(Fases[0], xrOrigin, tipoGrab);
 
             EditorSceneManager.MarkSceneDirty(cena);
+            if (!string.IsNullOrEmpty(cena.path)) EditorSceneManager.SaveScene(cena);
         }
         finally
         {
@@ -72,7 +92,7 @@ public static partial class GeradorDoJogo
 
         Debug.Log("[Labirinto Minecraft VR] Fase 1 montada. Salve a cena (Ctrl+S) e aperte Play.");
         EditorUtility.DisplayDialog("Labirinto Minecraft VR",
-            "Fase 1 em VR montada!\n\nSalve a cena (Ctrl+S) e aperte Play.\n\n" +
+            "Fase 1 em VR montada e salva!\n\nCena: " + EditorSceneManager.GetActiveScene().path + "\nAgora e so apertar Play.\n\n" +
             "Pegue os diamantes e coloque (ou arremesse) no bau para fazer pontos.", "OK");
     }
 
@@ -320,6 +340,31 @@ public static partial class GeradorDoJogo
         Type t = AcharTipo(nomeTipo);
         if (t != null) go.AddComponent(t);
         else Debug.LogWarning($"[Labirinto Minecraft VR] Componente {nomeTipo} nao encontrado; pulei.");
+    }
+
+    /// <summary>Procura no projeto um prefab de XR Origin (template VR ou Starter Assets do XR Interaction Toolkit).</summary>
+    static GameObject AcharPrefabXROrigin()
+    {
+        GameObject melhor = null;
+        int melhorNota = int.MinValue;
+        foreach (string guid in AssetDatabase.FindAssets("t:Prefab XR Origin"))
+        {
+            string caminho = AssetDatabase.GUIDToAssetPath(guid);
+            var go = AssetDatabase.LoadAssetAtPath<GameObject>(caminho);
+            if (go == null) continue;
+            bool temOrigin = false;
+            foreach (Component c in go.GetComponents<Component>())
+                if (c != null && (c.GetType().Name == "XROrigin" || c.GetType().Name == "XRRig")) temOrigin = true;
+            if (!temOrigin) continue;
+            // prefere o rig completo (com maos/controles), nao as variantes de AR / so camera
+            string nome = go.name;
+            int nota = 0;
+            if (nome.Contains("XR Rig") || nome.Contains("Controller")) nota += 10;
+            if (caminho.Contains("Starter Assets") || caminho.Contains("VRTemplate")) nota += 5;
+            if (nome.Contains("AR") && !nome.Contains("XR Rig")) nota -= 20;
+            if (nota > melhorNota) { melhorNota = nota; melhor = go; }
+        }
+        return melhor;
     }
 
     static Transform AcharXROrigin()

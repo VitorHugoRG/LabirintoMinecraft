@@ -6,10 +6,19 @@ Conversão da **Fase 1 (Floresta)** do Trabalho II para VR, começando pelo **te
 1. **Unity Hub → New project →** template **VR** (se aparecer "Download template", baixe). Crie o projeto.
 2. Copie a pasta **`LabirintoMinecraft`** (deste pacote) para dentro da pasta **`Assets`** do projeto novo e espere compilar.
    Esse é o passo "os objetos devem ser reimportados": os modelos, as texturas e os sons do Trabalho II entram no projeto VR.
-3. Abra a **cena de exemplo do template** (em `Assets/Scenes`, a que tem o **XR Origin**).
-   Use **File → Save As** e salve com o nome **`Fase1_VR`**.
-4. No menu do topo, clique em **Labirinto Minecraft → VR: Montar Fase 1 na cena aberta**.
-5. Salve a cena (**Ctrl+S**) e aperte **Play**.
+3. No menu do topo, clique em **Labirinto Minecraft → VR: Montar Fase 1 na cena aberta**.
+   - Se a cena aberta já tiver um **XR Origin** (a cena de exemplo do template), o labirinto é montado nela.
+   - Se não tiver, o script **cria sozinho uma cena nova** com o XR Origin do template e salva em
+     **`Assets/LabirintoMinecraft/Cenas/Fase1_VR`**.
+4. Aperte **Play**.
+
+**Apareceu a mensagem "Este projeto NAO tem o kit de VR"?** O projeto não foi criado pelo template VR.
+Tem duas saídas:
+- Crie o projeto de novo pelo template **VR**.
+- Ou instale o kit no projeto atual:
+  1. Abra **Window → Package Manager → Unity Registry** e instale **XR Interaction Toolkit** (aceite reiniciar se pedir).
+  2. Na aba **Samples** dele, importe **Starter Assets**.
+  3. Rode o menu de novo.
 
 O labirinto é montado 80 m à frente do cenário de exemplo do template, e o jogador (XR Origin) já começa dentro dele, de frente para o baú.
 
