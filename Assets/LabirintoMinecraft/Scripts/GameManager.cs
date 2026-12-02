@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+namespace LabirintoMinecraft
+{
+
 /// <summary>
 /// Guarda o que precisa sobreviver entre as cenas (pontos e vida) e faz a troca de cenas.
 /// Usa o padrao Singleton + DontDestroyOnLoad: existe um so GameManager durante o jogo todo.
@@ -102,4 +105,5 @@ public class GameManager : MonoBehaviour
     {
         SceneManager.LoadScene(CenaMenu);
     }
+}
 }

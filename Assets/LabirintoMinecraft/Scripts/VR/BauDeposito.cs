@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace LabirintoMinecraft
+{
+
 /// <summary>
 /// Bau de entrega da versao VR. Quando um item entra na area (trigger) do bau, soma os pontos,
 /// toca o efeito sonoro do item e o item some. TNT jogada no bau explode (sem tirar pontos).
@@ -26,4 +29,5 @@ public class BauDeposito : MonoBehaviour
         if (PlacarVR.Instance != null) PlacarVR.Instance.Adicionar(item.pontos, item.tipo == TipoItem.Ponto);
         item.Sumir();
     }
+}
 }

@@ -5,6 +5,9 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
+namespace LabirintoMinecraft
+{
+
 /// <summary>
 /// Avaliacao IV - converte a Fase 1 (Floresta) para Realidade Virtual DENTRO da cena do template VR da Unity.
 ///
@@ -378,4 +381,5 @@ public static partial class GeradorDoJogo
         }
         return null;
     }
+}
 }

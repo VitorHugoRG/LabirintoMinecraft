@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace LabirintoMinecraft
+{
+
 /// <summary>
 /// Movimento do personagem (WASD / setas) com CharacterController.
 /// A velocidade vem do LevelManager (os itens de velocidade/teia alteram ela).
@@ -69,4 +72,5 @@ public class PlayerController : MonoBehaviour
         visual.localPosition = Vector3.Lerp(visual.localPosition, posicaoVisual + Vector3.up * pulo, 20f * Time.deltaTime);
         visual.localRotation = Quaternion.Slerp(visual.localRotation, rotacaoVisual * Quaternion.Euler(0f, 0f, inclinacao), 20f * Time.deltaTime);
     }
+}
 }

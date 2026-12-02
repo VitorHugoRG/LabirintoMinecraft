@@ -8,6 +8,9 @@ using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+namespace LabirintoMinecraft
+{
+
 /// <summary>
 /// Monta o jogo inteiro dentro do editor: materiais, prefabs, as 6 cenas e o Build Settings.
 /// Menu da Unity:  Labirinto Minecraft > Gerar Jogo Completo
@@ -985,4 +988,5 @@ public static partial class GeradorDoJogo
             }
         },
     };
+}
 }

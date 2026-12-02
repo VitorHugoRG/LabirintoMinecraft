@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace LabirintoMinecraft
+{
+
 /// <summary>
 /// Inimigo que patrulha um corredor indo e voltando entre dois pontos.
 /// Encostar nele tira vida (com um tempo de recarga para nao tirar vida todo frame).
@@ -48,4 +51,5 @@ public class CreeperEnemy : MonoBehaviour
         proximoDano = Time.time + recarga;
         if (LevelManager.Instance != null) LevelManager.Instance.DanoInimigo(dano, somDano);
     }
+}
 }

@@ -2,6 +2,9 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
+namespace LabirintoMinecraft
+{
+
 /// <summary>
 /// Na PRIMEIRA vez que o projeto e aberto na Unity, as cenas ainda nao existem (elas sao criadas pelo
 /// GeradorDoJogo). Este script percebe isso e roda o gerador sozinho, assim que a Unity termina de
@@ -47,4 +50,5 @@ static class GeradorAutomatico
                            "Tente pelo menu Labirinto Minecraft > Gerar Jogo Completo.\n" + e);
         }
     }
+}
 }

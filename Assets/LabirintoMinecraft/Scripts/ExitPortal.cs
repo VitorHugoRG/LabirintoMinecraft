@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace LabirintoMinecraft
+{
+
 /// <summary>
 /// Portal de saida da fase. Fica trancado (escuro) ate o player pegar todos os diamantes.
 /// Aberto, fica roxo e brilhando; ao entrar nele a fase termina.
@@ -56,4 +59,5 @@ public class ExitPortal : MonoBehaviour
                 LevelManager.Instance.ui.MostrarMensagem($"Portal trancado! Faltam {faltam} diamantes", Color.white);
         }
     }
+}
 }

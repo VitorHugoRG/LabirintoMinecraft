@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+namespace LabirintoMinecraft
+{
+
 /// <summary>
 /// Telas de Menu, Game Over e Vitoria: fundo preto, texto, musica propria
 /// e "Aperte ENTER para continuar".
@@ -54,4 +57,5 @@ public class TelaSimples : MonoBehaviour
             else GameManager.Instance.IrParaMenu();
         }
     }
+}
 }

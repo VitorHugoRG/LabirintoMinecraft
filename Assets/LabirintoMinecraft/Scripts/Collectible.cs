@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace LabirintoMinecraft
+{
+
 /// <summary>Tipos de item que existem no labirinto.</summary>
 public enum TipoItem
 {
@@ -63,4 +66,5 @@ public class Collectible : MonoBehaviour
 
         Destroy(gameObject);
     }
+}
 }

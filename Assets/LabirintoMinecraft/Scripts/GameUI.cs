@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+namespace LabirintoMinecraft
+{
+
 /// <summary>
 /// Interface do jogo: pontos, tempo, velocidade, diamantes e a vida (Slider estilo "life").
 /// Tambem mostra mensagens rapidas no meio da tela e pisca vermelho quando leva dano.
@@ -81,4 +84,5 @@ public class GameUI : MonoBehaviour
             flashDano.color = new Color(1f, 0f, 0f, alphaFlash);
         }
     }
+}
 }

@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace LabirintoMinecraft
+{
+
 /// <summary>Gira o objeto continuamente (usado nos modelos da tela de menu).</summary>
 public class Girar : MonoBehaviour
 {
@@ -9,4 +12,5 @@ public class Girar : MonoBehaviour
     {
         transform.Rotate(0f, grausPorSegundo * Time.deltaTime, 0f, Space.World);
     }
+}
 }

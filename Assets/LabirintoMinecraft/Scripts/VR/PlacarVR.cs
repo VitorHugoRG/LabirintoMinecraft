@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+namespace LabirintoMinecraft
+{
+
 /// <summary>
 /// Pontuacao da versao VR. Guarda os pontos e atualiza os placares (Canvas em World Space) da cena.
 /// </summary>
@@ -46,4 +49,5 @@ public class PlacarVR : MonoBehaviour
         foreach (Text t in textosPlacar)
             if (t != null) t.text = texto;
     }
+}
 }

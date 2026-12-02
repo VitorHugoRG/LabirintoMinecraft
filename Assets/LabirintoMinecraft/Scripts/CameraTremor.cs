@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace LabirintoMinecraft
+{
+
 /// <summary>
 /// A camera e FIXA (visao top-down). Este script so faz ela tremer um pouco quando o player leva dano
 /// e depois volta exatamente para a posicao original.
@@ -35,4 +38,5 @@ public class CameraTremor : MonoBehaviour
         float f = forca * (tempoRestante / duracao);
         transform.localPosition = posicaoOriginal + (Vector3)(Random.insideUnitCircle * f);
     }
+}
 }

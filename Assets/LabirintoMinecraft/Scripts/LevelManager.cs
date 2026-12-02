@@ -1,6 +1,9 @@
 using System.Collections;
 using UnityEngine;
 
+namespace LabirintoMinecraft
+{
+
 /// <summary>
 /// Controla UMA fase: tempo regressivo, velocidade do player, audio (trilha + efeitos),
 /// efeito de cada item e a troca de fase / Game Over.
@@ -229,4 +232,5 @@ public class LevelManager : MonoBehaviour
         ui.Atualizar(gm.Pontos, gm.Vida, GameManager.VidaMaxima, TempoRestante, Velocidade,
                      DiamantesTotal - DiamantesRestantes, DiamantesTotal, indiceFase + 1, nomeFase);
     }
+}
 }

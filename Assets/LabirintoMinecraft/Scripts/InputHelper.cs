@@ -3,6 +3,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 #endif
 
+namespace LabirintoMinecraft
+{
+
 /// <summary>
 /// Le o teclado funcionando tanto com o Input System novo quanto com o Input Manager antigo.
 /// (Projetos novos da Unity 6 usam o Input System novo por padrao; versoes antigas usam o Input Manager.)
@@ -47,4 +50,5 @@ public static class InputHelper
         return Input.GetKeyDown(KeyCode.Escape);
 #endif
     }
+}
 }

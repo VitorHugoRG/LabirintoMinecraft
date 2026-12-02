@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace LabirintoMinecraft
+{
+
 /// <summary>
 /// Item fisico da versao VR. O jogador pega com a mao (XR Grab Interactable) e pode arremessar.
 /// Colocado/jogado dentro do bau, vira pontos. A TNT explode se bater forte em algo.
@@ -78,4 +81,5 @@ public class ItemVR : MonoBehaviour
         gameObject.SetActive(false);
         Destroy(gameObject);
     }
+}
 }
