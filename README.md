@@ -2,6 +2,12 @@
 
 Jogo de **labirinto top-down com câmera fixa**, tema **Minecraft**, 3 fases com 60 segundos cada.
 
+> ## 🥽 Avaliação IV — versão em Realidade Virtual
+> A **Fase 1 em VR** (itens pegáveis/arremessáveis, baús que dão pontos, TNT que explode) está em
+> **[docs/VR_AVALIACAO_IV.md](docs/VR_AVALIACAO_IV.md)**: passo a passo, como funciona, requisitos e scripts.
+> Resumo: crie um projeto pelo template **VR**, copie `Assets/LabirintoMinecraft` para o `Assets` dele, abra a cena do
+> template, salve como `Fase1_VR` e use o menu **Labirinto Minecraft → VR: Montar Fase 1 na cena aberta**.
+
 ![Modelos 3D](docs/modelos_preview.png)
 
 ## Como rodar (passo a passo)
@@ -63,6 +69,7 @@ Os labirintos ficam desenhados em texto no final de `Editor/GeradorDoJogo.cs` (t
 ```
 Assets/LabirintoMinecraft/
 ├── Scripts/            ← código do jogo (é isso que o professor pode pedir para explicar)
+│   ├── VR/                 ItemVR, BauDeposito, PlacarVR (versão em Realidade Virtual)
 │   ├── GameManager.cs      pontos, vida e troca de cenas (Singleton + DontDestroyOnLoad)
 │   ├── LevelManager.cs     tempo regressivo, velocidade, audio, efeito dos itens, fim de fase
 │   ├── PlayerController.cs movimento com CharacterController + animação de andar
@@ -76,6 +83,7 @@ Assets/LabirintoMinecraft/
 │   └── InputHelper.cs      teclado (Input System novo ou antigo)
 ├── Editor/GeradorDoJogo.cs     ← monta cenas/prefabs/materiais (lê os .obj e os labirintos em texto)
 ├── Editor/GeradorAutomatico.cs ← roda o gerador sozinho na 1ª abertura do projeto
+├── Editor/GeradorVR.cs        ← menu "VR: Montar Fase 1 na cena aberta" (Avaliação IV)
 ├── Modelos/            ← 12 modelos 3D (.obj) + textura (atlas UV) de cada um
 ├── Texturas/           ← texturas 16x16 dos blocos (pixel art)
 ├── Audio/Musicas/      ← 6 músicas (menu, 3 fases, game over, vitória)
@@ -85,5 +93,6 @@ Assets/LabirintoMinecraft/
 tools/
 ├── gerar_modelos_texturas.py  ← como os modelos e texturas foram feitos
 └── gerar_audio.py             ← como as músicas e os efeitos foram sintetizados
-docs/EXPLICACAO.md             ← guia para a apresentação
+docs/EXPLICACAO.md             ← guia para a apresentação (Trabalho II)
+docs/VR_AVALIACAO_IV.md        ← guia da versão em VR (Avaliação IV)
 ```
