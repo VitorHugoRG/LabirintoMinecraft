@@ -66,6 +66,8 @@ public static partial class GeradorDoJogo
             Debug.Log("[Labirinto Minecraft VR] Cena nova criada em " + CaminhoCenaVR + " com o prefab " + AssetDatabase.GetAssetPath(prefabOrigin));
         }
 
+        GarantirInputActionManager();
+
         try
         {
             EditorUtility.DisplayProgressBar("Labirinto Minecraft VR", "Preparando materiais e prefabs...", 0.2f);
@@ -350,24 +352,71 @@ public static partial class GeradorDoJogo
     {
         GameObject melhor = null;
         int melhorNota = int.MinValue;
-        foreach (string guid in AssetDatabase.FindAssets("t:Prefab XR Origin"))
+        var vistos = new HashSet<string>();
+        foreach (string busca in new[] { "t:Prefab XR Interaction Setup", "t:Prefab XR Origin" })
+        foreach (string guid in AssetDatabase.FindAssets(busca))
         {
             string caminho = AssetDatabase.GUIDToAssetPath(guid);
+            if (!vistos.Add(caminho)) continue;
             var go = AssetDatabase.LoadAssetAtPath<GameObject>(caminho);
             if (go == null) continue;
             bool temOrigin = false;
-            foreach (Component c in go.GetComponents<Component>())
+            foreach (Component c in go.GetComponentsInChildren<Component>(true))
                 if (c != null && (c.GetType().Name == "XROrigin" || c.GetType().Name == "XRRig")) temOrigin = true;
             if (!temOrigin) continue;
-            // prefere o rig completo (com maos/controles), nao as variantes de AR / so camera
             string nome = go.name;
             int nota = 0;
+            if (nome.Contains("Interaction Setup")) nota += 30;           // ja vem com Input Action Manager, Interaction Manager e EventSystem
             if (nome.Contains("XR Rig") || nome.Contains("Controller")) nota += 10;
             if (caminho.Contains("Starter Assets") || caminho.Contains("VRTemplate")) nota += 5;
-            if (nome.Contains("AR") && !nome.Contains("XR Rig")) nota -= 20;
+            if (nome.Contains("(MR)") || nome.Contains("AR Rig") || nome.Contains("Mixed")) nota -= 40;
             if (nota > melhorNota) { melhorNota = nota; melhor = go; }
         }
         return melhor;
+    }
+
+    /// <summary>
+    /// Sem um Input Action Manager ligando as acoes "XRI Default Input Actions", o XR Origin nao anda, nao vira
+    /// e as maos nao pegam nada. Se a cena nao tiver um, cria.
+    /// </summary>
+    static void GarantirInputActionManager()
+    {
+        Type tipoIam = AcharTipo("InputActionManager");
+        if (tipoIam == null) return;
+        var cena = EditorSceneManager.GetActiveScene();
+        foreach (GameObject raiz in cena.GetRootGameObjects())
+            if (raiz.GetComponentInChildren(tipoIam, true) != null) return; // ja tem
+
+        UnityEngine.Object acoes = null;
+        foreach (string guid in AssetDatabase.FindAssets("XRI Default Input Actions"))
+        {
+            string caminho = AssetDatabase.GUIDToAssetPath(guid);
+            if (!caminho.EndsWith(".inputactions")) continue;
+            foreach (UnityEngine.Object o in AssetDatabase.LoadAllAssetsAtPath(caminho))
+                if (o != null && o.GetType().Name == "InputActionAsset") { acoes = o; break; }
+            if (acoes != null) break;
+        }
+        if (acoes == null)
+        {
+            Debug.LogWarning("[Labirinto Minecraft VR] Nao achei 'XRI Default Input Actions'. Importe o sample Starter Assets do XR Interaction Toolkit.");
+            return;
+        }
+
+        var go = new GameObject("Input Action Manager");
+        Component iam = go.AddComponent(tipoIam);
+        var prop = tipoIam.GetProperty("actionAssets");
+        if (prop != null)
+        {
+            var lista = prop.GetValue(iam) as System.Collections.IList;
+            if (lista == null)
+            {
+                lista = (System.Collections.IList)Activator.CreateInstance(prop.PropertyType);
+                prop.SetValue(iam, lista);
+            }
+            lista.Add(acoes);
+        }
+        Undo.RegisterCreatedObjectUndo(go, "Input Action Manager");
+        Debug.Log("[Labirinto Minecraft VR] Input Action Manager criado com " + AssetDatabase.GetAssetPath(acoes));
     }
 
     static Transform AcharXROrigin()
