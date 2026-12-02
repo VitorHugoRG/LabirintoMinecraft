@@ -13,14 +13,35 @@ Conversão da **Fase 1 (Floresta)** do Trabalho II para VR, começando pelo **te
 
 O labirinto é montado 80 m à frente do cenário de exemplo do template, e o jogador (XR Origin) já começa dentro dele, de frente para o baú.
 
-### Sem óculos de VR
-Use o **simulador** do XR Interaction Toolkit. Em vários templates ele já vem na cena e aparece um painel de atalhos no Play.
-Se não vier:
-1. Abra **Window → Package Manager → XR Interaction Toolkit → aba Samples**.
-2. Importe **XR Device Simulator** (ou **XR Interaction Simulator**, nas versões novas).
-3. Arraste o prefab dele para a cena.
+### Sem óculos de VR (simulador)
+Dá para testar tudo com mouse e teclado usando o **simulador** do XR Interaction Toolkit.
 
-Os atalhos (olhar, andar, pegar) aparecem num painel na tela durante o Play.
+**Ligar o simulador**
+- **Jeito mais fácil:** em **Edit → Project Settings → XR Plug-in Management → XR Interaction Toolkit**, marque
+  **"Use XR Device Simulator in scenes"** (nas versões novas: **"Use XR Interaction Simulator in scenes"**).
+  O simulador aparece sozinho em todo Play.
+- **Se a opção não existir:**
+  1. Abra **Window → Package Manager → XR Interaction Toolkit → aba Samples**.
+  2. Importe **XR Device Simulator** (ou **XR Interaction Simulator**).
+  3. Arraste o prefab dele para a cena.
+
+**Controles** (no Play aparece um painel com todos os atalhos; eles mudam um pouco entre as versões). No simulador clássico:
+| Ação | Tecla |
+|---|---|
+| Olhar em volta | segurar o **botão direito do mouse** e mover |
+| Andar | **WASD** |
+| Controlar a mão esquerda / direita | **Shift esquerdo** / **Espaço** (o mouse move a mão) |
+| Agarrar / soltar (soltar em movimento arremessa) | **G** |
+| Gatilho | **T** |
+
+**Teste rápido**
+1. Vá até um pedestal, mire o raio da mão no diamante e aperte **G**.
+2. Ande até o baú e solte o diamante lá dentro.
+3. Confira se o placar sobe (+10) e se o som toca.
+4. Pegue uma TNT e solte com força contra a parede: ela deve explodir.
+
+### Se der erro
+Clique na linha vermelha do **Console**, selecione o texto que aparece embaixo, copie (**Ctrl+C**) e envie.
 
 ## O que tem na fase
 | Elemento | Em VR |
